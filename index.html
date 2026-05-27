@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title data-en="Compound Interest Calculator | Grow Your Wealth" data-fr="Calculateur d'Intérêts Composés | Faites Croître Votre Patrimoine">Compound Interest Calculator | Grow Your Wealth</title>
+  <meta name="description" content="Free compound interest calculator. Visualize your investment growth over time. Calculate returns in seconds." data-en-content="Free compound interest calculator. Visualize your investment growth over time. Calculate returns in seconds." data-fr-content="Calculateur d'intérêts composés gratuit. Visualisez la croissance de vos investissements. Calculez vos rendements en quelques secondes." />
+  
+  <!-- Open Graph / SEO -->
+  <meta property="og:title" content="Compound Interest Calculator" />
+  <meta property="og:description" content="Free tool to calculate your investment growth with compound interest." />
+  <meta property="og:type" content="website" />
+  
+  <!-- Chart.js for visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+    
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    /* Language Toggle */
+    .lang-toggle {
+      text-align: right;
+      margin-bottom: 20px;
+    }
+    .lang-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .lang-btn + .lang-btn { margin-left: 8px; }
+    
+    /* Header */
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      background: var(--card);
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 8px; }
+    .subtitle { color: var(--text-light); font-size: 1.1rem; }
+    
+    /* Calculator Card */
+    .calculator {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    
+    .calculate-btn {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .calculate-btn:hover { background: var(--primary-hover); }
+    
+    /* Results */
+    .results {
+      display: none;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .results.show { display: block; }
+    
+    .result-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .result-card {
+      background: var(--bg);
+      padding: 16px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .result-card .value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 4px 0;
+    }
+    .result-card .label {
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+    
+    .chart-container {
+      position: relative;
+      height: 300px;
+      margin: 20px 0;
+    }
+    
+    /* Email Capture */
+    .email-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      margin: 30px 0;
+    }
+    .email-section h3 { margin-bottom: 8px; font-size: 1.3rem; }
+    .email-section p { opacity: 0.9; margin-bottom: 16px; }
+    .email-form {
+      display: flex;
+      gap: 8px;
+      max-width: 400px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .email-form input {
+      flex: 1;
+      min-width: 200px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    .email-form button {
+      background: var(--success);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .email-form button:hover { opacity: 0.95; }
+    .privacy-note {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin-top: 12px;
+    }
+    
+    /* Affiliate Section */
+    .affiliate-section {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .affiliate-section h3 { margin-bottom: 12px; }
+    .affiliate-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .affiliate-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      transition: background 0.2s;
+      border: 1px solid var(--border);
+    }
+    .affiliate-link:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    
+    /* Ad placeholders */
+    .ad-placeholder {
+      background: var(--card);
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      color: var(--text-light);
+      margin: 20px 0;
+      font-size: 0.9rem;
+    }
+    
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+    
+    /* Responsive */
+    @media (max-width: 600px) {
+      h1 { font-size: 1.5rem; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+      <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+    </div>
+    
+    <!-- Header -->
+    <header>
+      <h1 data-en="Compound Interest Calculator" data-fr="Calculateur d'Intérêts Composés">Compound Interest Calculator</h1>
+      <p class="subtitle" data-en="See how your money can grow over time" data-fr="Visualisez la croissance de votre argent dans le temps">See how your money can grow over time</p>
+    </header>
+    
+    <!-- Ad Placeholder Top -->
+    <div class="ad-placeholder" data-en="📢 Advertisement space (Google AdSense will go here)" data-fr="📢 Espace publicitaire (Google AdSense ira ici)">📢 Advertisement space (Google AdSense will go here)</div>
+    
+    <!-- Calculator -->
+    <div class="calculator">
+      <div class="form-grid">
+        <div class="form-group">
+          <label data-en="Initial Investment ($)" data-fr="Investissement Initial ($)">Initial Investment ($)</label>
+          <input type="number" id="initial" value="1000" min="0" step="any" />
+        </div>
+        <div class="form-group">
+          <label data-en="Monthly Contribution ($)" data-fr="Contribution Mensuelle ($)">Monthly Contribution ($)</label>
+          <input type="number" id="monthly" value="100" min="0" step="any" />
+        </div>
+        <div class="form-group">
+          <label data-en="Annual Return Rate (%)" data-fr="Taux de Rendement Annuel (%)">Annual Return Rate (%)</label>
+          <input type="number" id="rate" value="7" min="0" max="100" step="0.1" />
+        </div>
+        <div class="form-group">
+          <label data-en="Time Period (years)" data-fr="Durée (années)">Time Period (years)</label>
+          <input type="number" id="years" value="20" min="1" max="50" />
+        </div>
+        <div class="form-group">
+          <label data-en="Compound Frequency" data-fr="Fréquence de Capitalisation">Compound Frequency</label>
+          <select id="frequency">
+            <option value="12" data-en="Monthly" data-fr="Mensuelle">Monthly</option>
+            <option value="4" data-en="Quarterly" data-fr="Trimestrielle">Quarterly</option>
+            <option value="1" data-en="Annually" data-fr="Annuelle">Annually</option>
+          </select>
+        </div>
+      </div>
+      
+      <button class="calculate-btn" onclick="calculate()" data-en="Calculate My Growth" data-fr="Calculer Ma Croissance">Calculate My Growth</button>
+      
+      <!-- Results -->
+      <div class="results" id="results">
+        <div class="result-cards">
+          <div class="result-card">
+            <div class="label" data-en="Total Invested" data-fr="Total Investi">Total Invested</div>
+            <div class="value" id="totalInvested">$0</div>
+          </div>
+          <div class="result-card">
+            <div class="label" data-en="Interest Earned" data-fr="Intérêts Gagnés">Interest Earned</div>
+            <div class="value" id="interestEarned">$0</div>
+          </div>
+          <div class="result-card">
+            <div class="label" data-en="Final Balance" data-fr="Solde Final">Final Balance</div>
+            <div class="value" id="finalBalance">$0</div>
+          </div>
+        </div>
+        
+        <div class="chart-container">
+          <canvas id="growthChart"></canvas>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Email Capture -->
+    <div class="email-section">
+      <h3 data-en="🎁 Get Your Personalized Investment Plan (Free PDF)" data-fr="🎁 Recevez Votre Plan d'Investissement Personnalisé (PDF Gratuit)">🎁 Get Your Personalized Investment Plan (Free PDF)</h3>
+      <p data-en="Enter your email to receive a free summary of your projections + exclusive investing tips." data-fr="Entrez votre email pour recevoir un résumé gratuit de vos projections + des conseils d'investissement exclusifs.">Enter your email to receive a free summary of your projections + exclusive investing tips.</p>
+      <form class="email-form" onsubmit="handleEmailSubmit(event)">
+        <input type="email" id="email" placeholder="your@email.com" required />
+        <button type="submit" data-en="Send Me the PDF" data-fr="M'envoyer le PDF">Send Me the PDF</button>
+      </form>
+      <p class="privacy-note" data-en="🔒 We respect your privacy. No spam, unsubscribe anytime." data-fr="🔒 Nous respectons votre vie privée. Pas de spam, désabonnement à tout moment.">🔒 We respect your privacy. No spam, unsubscribe anytime.</p>
+    </div>
+    
+    <!-- Affiliate Section -->
+    <div class="affiliate-section">
+      <h3 data-en="🚀 Start Investing Today" data-fr="🚀 Commencez à Investir Aujourd'hui">🚀 Start Investing Today</h3>
+      <p style="margin-bottom:12px; color:var(--text-light)" data-en="These platforms offer low fees and are great for long-term investors:" data-fr="Ces plateformes offrent des frais bas et sont idéales pour les investisseurs à long terme :">These platforms offer low fees and are great for long-term investors:</p>
+      <div class="affiliate-links">
+        <a href="https://www.etoro.com/?aff=YOUR_ID" target="_blank" class="affiliate-link" rel="nofollow sponsored">
+          <span>📈</span> eToro
+        </a>
+        <a href="https://www.trading212.com/?aff=YOUR_ID" target="_blank" class="affiliate-link" rel="nofollow sponsored">
+          <span>💹</span> Trading212
+        </a>
+        <a href="https://www.binance.com/?ref=YOUR_ID" target="_blank" class="affiliate-link" rel="nofollow sponsored">
+          <span>₿</span> Binance
+        </a>
+        <a href="https://www.coinbase.com/join?ref=YOUR_ID" target="_blank" class="affiliate-link" rel="nofollow sponsored">
+          <span>💰</span> Coinbase
+        </a>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-light); margin-top:12px" data-en="⚠️ Disclosure: We may earn a commission if you sign up through these links, at no extra cost to you." data-fr="⚠️ Divulgation : Nous pouvons toucher une commission si vous vous inscrivez via ces liens, sans coût supplémentaire pour vous.">⚠️ Disclosure: We may earn a commission if you sign up through these links, at no extra cost to you.</p>
+    </div>
+    
+    <!-- Ad Placeholder Bottom -->
+    <div class="ad-placeholder" data-en="📢 Advertisement space (Google AdSense will go here)" data-fr="📢 Espace publicitaire (Google AdSense ira ici)">📢 Advertisement space (Google AdSense will go here)</div>
+    
+    <!-- SEO Content -->
+    <article style="background:var(--card); border-radius:12px; padding:24px; margin:20px 0; box-shadow:0 1px 3px rgba(0,0,0,0.1)">
+      <h2 data-en="What Is Compound Interest?" data-fr="Qu'est-ce que les Intérêts Composés ?">What Is Compound Interest?</h2>
+      <p style="margin:12px 0; color:var(--text-light)" data-en="Compound interest is the process where your investment earns returns, and those returns then earn their own returns. Over time, this creates exponential growth — often called 'the eighth wonder of the world' (attributed to Einstein)." data-fr="Les intérêts composés sont le processus par lequel votre investissement génère des rendements, et ces rendements génèrent à leur tour leurs propres rendements. Avec le temps, cela crée une croissance exponentielle — souvent appelée 'la huitième merveille du monde' (attribuée à Einstein).">Compound interest is the process where your investment earns returns, and those returns then earn their own returns. Over time, this creates exponential growth — often called 'the eighth wonder of the world' (attributed to Einstein).</p>
+      
+      <h3 style="margin:20px 0 10px" data-en="Why Use This Calculator?" data-fr="Pourquoi Utiliser Ce Calculateur ?">Why Use This Calculator?</h3>
+      <ul style="color:var(--text-light); padding-left:20px; margin-bottom:15px">
+        <li data-en="✅ Visualize your wealth growth over time" data-fr="✅ Visualisez la croissance de votre patrimoine dans le temps">✅ Visualize your wealth growth over time</li>
+        <li data-en="✅ Test different scenarios (rates, contributions, time)" data-fr="✅ Testez différents scénarios (taux, contributions, durée)">✅ Test different scenarios (rates, contributions, time)</li>
+        <li data-en="✅ 100% free, no registration required" data-fr="✅ 100% gratuit, aucune inscription requise">✅ 100% free, no registration required</li>
+        <li data-en="✅ Mobile-friendly and instant results" data-fr="✅ Compatible mobile et résultats instantanés">✅ Mobile-friendly and instant results</li>
+      </ul>
+      
+      <h3 style="margin:20px 0 10px" data-en="Tips to Maximize Compound Growth" data-fr="Conseils pour Maximiser la Croissance Composée">Tips to Maximize Compound Growth</h3>
+      <ol style="color:var(--text-light); padding-left:20px">
+        <li data-en="<strong>Start early</strong>: Time is your biggest ally in compounding." data-fr="<strong>Commencez tôt</strong> : Le temps est votre meilleur allié pour les intérêts composés."><strong>Start early</strong>: Time is your biggest ally in compounding.</li>
+        <li data-en="<strong>Be consistent</strong>: Regular contributions accelerate growth." data-fr="<strong>Soyez régulier</strong> : Des contributions régulières accélèrent la croissance."><strong>Be consistent</strong>: Regular contributions accelerate growth.</li>
+        <li data-en="<strong>Reinvest dividends</strong>: Let every dollar work for you." data-fr="<strong>Réinvestissez les dividendes</strong> : Faites travailler chaque dollar pour vous."><strong>Reinvest dividends</strong>: Let every dollar work for you.</li>
+        <li data-en="<strong>Keep fees low</strong>: High fees eat into your compounding returns." data-fr="<strong>Gardez des frais bas</strong> : Des frais élevés réduisent vos rendements composés."><strong>Keep fees low</strong>: High fees eat into your compounding returns.</li>
+      </ol>
+    </article>
+    
+    <!-- Footer -->
+    <footer>
+      <p>
+        <span data-en="© 2026 CompoundCalc. Free financial tools for everyone." data-fr="© 2026 CompoundCalc. Outils financiers gratuits pour tous.">© 2026 CompoundCalc. Free financial tools for everyone.</span><br/>
+        <a href="#" data-en="Privacy Policy" data-fr="Politique de Confidentialité">Privacy Policy</a> | 
+        <a href="#" data-en="Terms of Use" data-fr="Conditions d'Utilisation">Terms of Use</a> | 
+        <a href="#" data-en="Contact" data-fr="Contact">Contact</a>
+      </p>
+    </footer>
+    
+  </div>
+
+  <script>
+    // ===== LANGUAGE SYSTEM =====
+    let currentLang = 'en';
+    
+    function setLanguage(lang) {
+      currentLang = lang;
+      
+      // Update button states
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      
+      // Update all translatable elements
+      document.querySelectorAll('[data-en][data-fr]').forEach(el => {
+        el.textContent = el.dataset[lang];
+        if (el.hasAttribute('title')) {
+          el.title = el.dataset[lang + 'Title'] || el.dataset[lang];
+        }
+        if (el.hasAttribute('placeholder')) {
+          el.placeholder = el.dataset[lang + 'Placeholder'] || el.placeholder;
+        }
+      });
+      
+      // Update meta description
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) {
+        metaDesc.content = metaDesc.dataset[lang + 'Content'] || metaDesc.content;
+      }
+      
+      // Update HTML lang attribute
+      document.documentElement.lang = lang;
+      
+      // Re-render chart if visible
+      if (document.getElementById('results').classList.contains('show')) {
+        calculate();
+      }
+    }
+    
+    // ===== CALCULATOR LOGIC =====
+    let chart = null;
+    
+    function formatCurrency(amount) {
+      return new Intl.NumberFormat(currentLang === 'fr' ? 'fr-FR' : 'en-US', {
+        style: 'currency',
+        currency: 'USD',
+        maximumFractionDigits: 0
+      }).format(amount);
+    }
+    
+    function calculate() {
+      // Get values
+      const initial = parseFloat(document.getElementById('initial').value) || 0;
+      const monthly = parseFloat(document.getElementById('monthly').value) || 0;
+      const annualRate = parseFloat(document.getElementById('rate').value) || 0;
+      const years = parseInt(document.getElementById('years').value) || 1;
+      const frequency = parseInt(document.getElementById('frequency').value) || 12;
+      
+      // Calculations
+      const ratePerPeriod = annualRate / 100 / frequency;
+      const totalPeriods = years * frequency;
+      const monthlyPeriods = years * 12;
+      
+      let balance = initial;
+      let totalContributed = initial;
+      const labels = [];
+      const balanceData = [];
+      const contributedData = [];
+      
+      // Year-by-year projection
+      for (let year = 0; year <= years; year++) {
+        labels.push(year);
+        balanceData.push(balance);
+        contributedData.push(totalContributed);
+        
+        // Calculate next year
+        for (let period = 0; period < frequency; period++) {
+          balance *= (1 + ratePerPeriod);
+          // Add monthly contributions proportionally
+          if (monthly > 0) {
+            const contributionsThisPeriod = monthly * (12 / frequency);
+            balance += contributionsThisPeriod;
+            totalContributed += contributionsThisPeriod;
+          }
+        }
+      }
+      
+      const finalBalance = balanceData[balanceData.length - 1];
+      const interestEarned = finalBalance - totalContributed;
+      
+      // Display results
+      document.getElementById('totalInvested').textContent = formatCurrency(totalContributed);
+      document.getElementById('interestEarned').textContent = formatCurrency(interestEarned);
+      document.getElementById('finalBalance').textContent = formatCurrency(finalBalance);
+      
+      document.getElementById('results').classList.add('show');
+      
+      // Render chart
+      renderChart(labels, balanceData, contributedData);
+    }
+    
+    function renderChart(labels, balanceData, contributedData) {
+      const ctx = document.getElementById('growthChart').getContext('2d');
+      
+      if (chart) {
+        chart.destroy();
+      }
+      
+      const isFR = currentLang === 'fr';
+      
+      chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: isFR ? 'Solde Total' : 'Total Balance',
+              data: balanceData,
+              borderColor: '#2563eb',
+              backgroundColor: 'rgba(37, 99, 235, 0.1)',
+              fill: true,
+              tension: 0.3
+            },
+            {
+              label: isFR ? 'Total Investi' : 'Total Contributed',
+              data: contributedData,
+              borderColor: '#64748b',
+              borderDash: [5, 5],
+              fill: false,
+              tension: 0.3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return context.dataset.label + ': ' + formatCurrency(context.parsed.y);
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              title: {
+                display: true,
+                text: isFR ? 'Années' : 'Years'
+              }
+            },
+            y: {
+              title: {
+                display: true,
+                text: isFR ? 'Valeur ($)' : 'Value ($)'
+              },
+              ticks: {
+                callback: function(value) {
+                  return '$' + value.toLocaleString();
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+    
+    // ===== EMAIL FORM =====
+    function handleEmailSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      
+      // TODO: Connect to your email service (Brevo/Mailchimp)
+      // For now, show success message
+      alert(currentLang === 'fr' 
+        ? '✅ Merci ! Vérifiez votre boîte mail pour recevoir votre PDF.' 
+        : '✅ Thanks! Check your inbox for your free PDF.');
+      
+      document.getElementById('email').value = '';
+      
+      // Optional: Send to backend webhook later
+      // fetch('YOUR_WEBHOOK_URL', {
+      //   method: 'POST',
+      //   headers: {'Content-Type': 'application/json'},
+      //   body: JSON.stringify({ email, lang: currentLang })
+      // });
+    }
+    
+    // Initialize with default language
+    document.addEventListener('DOMContentLoaded', () => {
+      setLanguage('en');
+    });
+  </script>
+</body>
+</html>
