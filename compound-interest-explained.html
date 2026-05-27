@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-en="How Compound Interest Works: Formula, Examples & Tips | Free Guide" data-fr="Comment Fonctionnent les Intérêts Composés : Formule, Exemples & Conseils | Guide Gratuit">How Compound Interest Works: Formula, Examples & Tips | Free Guide</title>
+  <meta name="description" content="Learn how compound interest grows your wealth. Free guide with formula, real examples, calculator, and actionable investing tips." data-en-content="Learn how compound interest grows your wealth. Free guide with formula, real examples, calculator, and actionable investing tips." data-fr-content="Découvrez comment les intérêts composés font croître votre patrimoine. Guide gratuit avec formule, exemples concrets, calculateur et conseils pratiques." />
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --text-light: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; padding: 20px; }
+    .container { max-width: 800px; margin: 0 auto; background: var(--card); border-radius: 12px; padding: 30px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    nav { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+    nav a { color: var(--primary); text-decoration: none; font-weight: 500; }
+    .lang-toggle { text-align: right; margin-bottom: 20px; }
+    .lang-btn { background: var(--card); border: 1px solid var(--border); padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 500; }
+    .lang-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+    .lang-btn + .lang-btn { margin-left: 8px; }
+    h1 { font-size: 1.9rem; margin-bottom: 15px; }
+    h2 { font-size: 1.4rem; margin: 25px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--bg); }
+    h3 { font-size: 1.15rem; margin: 18px 0 8px; }
+    p { margin-bottom: 14px; color: var(--text-light); }
+    ul, ol { padding-left: 20px; margin-bottom: 15px; color: var(--text-light); }
+    li { margin-bottom: 6px; }
+    .cta-box { background: linear-gradient(135deg, #2563eb, #7c3aed); color: white; padding: 20px; border-radius: 10px; text-align: center; margin: 25px 0; }
+    .cta-box a { display: inline-block; background: white; color: #2563eb; padding: 10px 20px; border-radius: 6px; font-weight: 600; text-decoration: none; margin-top: 10px; }
+    .ad-placeholder { background: var(--bg); border: 2px dashed var(--border); border-radius: 8px; padding: 20px; text-align: center; color: var(--text-light); margin: 20px 0; }
+    footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--text-light); font-size: 0.9rem; }
+    footer a { color: var(--primary); text-decoration: none; }
+    @media(max-width:600px) { h1 { font-size: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="index.html">🧮 Calculator</a>
+      <a href="privacy.html">🔒 Privacy</a>
+      <a href="terms.html">📜 Terms</a>
+    </nav>
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+      <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+    </div>
+
+    <h1 data-en="How Compound Interest Works: The Ultimate Beginner's Guide" data-fr="Comment Fonctionnent les Intérêts Composés : Le Guide Ultime pour Débutants">How Compound Interest Works: The Ultimate Beginner's Guide</h1>
+    
+    <p data-en="Albert Einstein allegedly called compound interest the 'eighth wonder of the world.' Why? Because it's the most powerful force in personal finance. In this guide, you'll learn exactly how it works, the math behind it, real-world examples, and how to use our free calculator to visualize your financial future." data-fr="Albert Einstein aurait qualifié les intérêts composés de 'huitième merveille du monde'. Pourquoi ? Parce que c'est la force la plus puissante en finance personnelle. Dans ce guide, vous apprendrez exactement comment ils fonctionnent, la formule mathématique, des exemples concrets et comment utiliser notre calculateur gratuit pour visualiser votre avenir financier.">Albert Einstein allegedly called compound interest the 'eighth wonder of the world.' Why? Because it's the most powerful force in personal finance. In this guide, you'll learn exactly how it works, the math behind it, real-world examples, and how to use our free calculator to visualize your financial future.</p>
+
+    <div class="ad-placeholder">📢 Advertisement (AdSense will go here)</div>
+
+    <h2 data-en="What Exactly Is Compound Interest?" data-fr="Qu'est-ce que les Intérêts Composés Exactement ?">What Exactly Is Compound Interest?</h2>
+    <p data-en="Compound interest is interest calculated on the initial principal, plus all the accumulated interest from previous periods. In simple terms: your money earns interest, and then that interest earns interest too. This creates a snowball effect that accelerates over time." data-fr="Les intérêts composés sont calculés sur le capital initial, plus tous les intérêts accumulés des périodes précédentes. En termes simples : votre argent génère des intérêts, et ces intérêts génèrent à leur tour des intérêts. Cela crée un effet boule de neige qui s'accélère avec le temps.">Compound interest is interest calculated on the initial principal, plus all the accumulated interest from previous periods. In simple terms: your money earns interest, and then that interest earns interest too. This creates a snowball effect that accelerates over time.</p>
+
+    <h3 data-en="Compound vs Simple Interest" data-fr="Intérêts Composés vs Intérêts Simples">Compound vs Simple Interest</h3>
+    <ul>
+      <li data-en="<strong>Simple interest:</strong> Only earns on the original amount. $1,000 at 5% = $50/year, every year." data-fr="<strong>Intérêts simples :</strong> Génère uniquement sur le montant initial. 1 000 $ à 5 % = 50 $/an, chaque année."><strong>Simple interest:</strong> Only earns on the original amount. $1,000 at 5% = $50/year, every year.</li>
+      <li data-en="<strong>Compound interest:</strong> Earns on principal + previous interest. $1,000 at 5% = $50 year 1, $52.50 year 2, $55.13 year 3..." data-fr="<strong>Intérêts composés :</strong> Génère sur le capital + intérêts précédents. 1 000 $ à 5 % = 50 $ année 1, 52,50 $ année 2, 55,13 $ année 3..."><strong>Compound interest:</strong> Earns on principal + previous interest. $1,000 at 5% = $50 year 1, $52.50 year 2, $55.13 year 3...</li>
+    </ul>
+
+    <h2 data-en="The Compound Interest Formula" data-fr="La Formule des Intérêts Composés">The Compound Interest Formula</h2>
+    <p data-en="A = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) - 1) / (r/n)]" data-fr="A = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) - 1) / (r/n)]">A = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) - 1) / (r/n)]</p>
+    <ul>
+      <li><strong>A</strong> = Final amount / Montant final</li>
+      <li><strong>P</strong> = Principal (initial investment) / Capital initial</li>
+      <li><strong>r</strong> = Annual interest rate (decimal) / Taux annuel</li>
+      <li><strong>n</strong> = Compounding frequency per year / Fréquence de capitalisation</li>
+      <li><strong>t</strong> = Time in years / Durée en années</li>
+      <li><strong>PMT</strong> = Regular monthly contribution / Contribution mensuelle</li>
+    </ul>
+    <p data-en="Don't worry about memorizing it! Just use our <a href='index.html'>free compound interest calculator</a> above to get instant results." data-fr="Pas besoin de la mémoriser ! Utilisez simplement notre <a href='index.html'>calculateur d'intérêts composés gratuit</a> ci-dessus pour obtenir des résultats instantanés.">Don't worry about memorizing it! Just use our <a href='index.html'>free compound interest calculator</a> above to get instant results.</p>
+
+    <div class="cta-box">
+      <span data-en="🚀 See Your Money Grow Now" data-fr="🚀 Voyez Votre Argent Croître Maintenant">🚀 See Your Money Grow Now</span><br/>
+      <a href="index.html" data-en="Open Free Calculator" data-fr="Ouvrir le Calculateur Gratuit">Open Free Calculator</a>
+    </div>
+
+    <h2 data-en="Real-World Example: The Power of Starting Early" data-fr="Exemple Concret : Le Pouvoir de Commencer Tôt">Real-World Example: The Power of Starting Early</h2>
+    <p data-en="Meet Sarah and Tom. Both invest $200/month at a 7% annual return." data-fr="Prenons Sarah et Tom. Tous deux investissent 200 $/mois avec un rendement annuel de 7 %.">Meet Sarah and Tom. Both invest $200/month at a 7% annual return.</p>
+    <ul>
+      <li data-en="Sarah starts at 25, stops at 35 (10 years of contributions). By 65: ~$183,000" data-fr="Sarah commence à 25 ans, arrête à 35 ans (10 ans de contributions). À 65 ans : ~183 000 $">Sarah starts at 25, stops at 35 (10 years of contributions). By 65: ~$183,000</li>
+      <li data-en="Tom starts at 35, contributes until 65 (30 years). By 65: ~$228,000" data-fr="Tom commence à 35 ans, contribue jusqu'à 65 ans (30 ans). À 65 ans : ~228 000 $">Tom starts at 35, contributes until 65 (30 years). By 65: ~$228,000</li>
+    </ul>
+    <p data-en="Sarah contributed $24,000 total. Tom contributed $72,000 total. Yet their final balances are remarkably close. Time is the ultimate multiplier." data-fr="Sarah a contribué 24 000 $ au total. Tom a contribué 72 000 $. Pourtant, leurs soldes finaux sont remarquablement proches. Le temps est le multiplicateur ultime.">Sarah contributed $24,000 total. Tom contributed $72,000 total. Yet their final balances are remarkably close. Time is the ultimate multiplier.</p>
+
+    <h2 data-en="5 Rules to Maximize Compound Growth" data-fr="5 Règles pour Maximiser la Croissance Composée">5 Rules to Maximize Compound Growth</h2>
+    <ol>
+      <li data-en="<strong>Start immediately:</strong> Even $50/month beats waiting for the 'perfect' moment." data-fr="<strong>Commencez immédiatement :</strong> Même 50 $/mois vaut mieux que d'attendre le moment 'parfait'."><strong>Start immediately:</strong> Even $50/month beats waiting for the 'perfect' moment.</li>
+      <li data-en="<strong>Automate contributions:</strong> Set up recurring transfers so compounding works uninterrupted." data-fr="<strong>Automatisez :</strong> Programmez des virements récurrents pour que la capitalisation ne soit jamais interrompue."><strong>Automate contributions:</strong> Set up recurring transfers so compounding works uninterrupted.</li>
+      <li data-en="<strong>Reinvest dividends:</strong> Choose 'DRIP' (Dividend Reinvestment Plans) to accelerate growth." data-fr="<strong>Réinvestissez les dividendes :</strong> Choisissez les plans de réinvestissement de dividendes (DRIP)."><strong>Reinvest dividends:</strong> Choose 'DRIP' (Dividend Reinvestment Plans) to accelerate growth.</li>
+      <li data-en="<strong>Minimize fees:</strong> A 1% fee difference can cost you 20-30% of long-term returns." data-fr="<strong>Réduisez les frais :</strong> Une différence de 1 % de frais peut coûter 20 à 30 % de vos rendements à long terme."><strong>Minimize fees:</strong> A 1% fee difference can cost you 20-30% of long-term returns.</li>
+      <li data-en="<strong>Stay invested:</strong> Market dips are temporary. Time in the market beats timing the market." data-fr="<strong>Restez investi :</strong> Les baisses sont temporaires. Rester investi bat le market timing."><strong>Stay invested:</strong> Market dips are temporary. Time in the market beats timing the market.</li>
+    </ol>
+
+    <h2 data-en="Frequently Asked Questions" data-fr="Questions Fréquentes">Frequently Asked Questions</h2>
+    <h3 data-en="Is compound interest guaranteed?" data-fr="Les intérêts composés sont-ils garantis ?">Is compound interest guaranteed?</h3>
+    <p data-en="No investment is guaranteed. Historical market averages are ~7-10% annually, but past performance doesn't guarantee future results. Always diversify." data-fr="Aucun investissement n'est garanti. Les moyennes historiques sont de ~7-10 %/an, mais les performances passées ne garantissent pas les résultats futurs. Diversifiez toujours.">No investment is guaranteed. Historical market averages are ~7-10% annually, but past performance doesn't guarantee future results. Always diversify.</p>
+
+    <h3 data-en="How often should interest compound?" data-fr="À quelle fréquence les intérêts doivent-ils composer ?">How often should interest compound?</h3>
+    <p data-en="Daily or monthly compounding yields slightly more than annual. However, the difference is marginal over long periods. Consistency matters more than frequency." data-fr="La capitalisation quotidienne ou mensuelle rapporte légèrement plus qu'annuelle. Cependant, la différence est marginale sur le long terme. La régularité compte plus que la fréquence.">Daily or monthly compounding yields slightly more than annual. However, the difference is marginal over long periods. Consistency matters more than frequency.</p>
+
+    <div class="ad-placeholder">📢 Advertisement (AdSense will go here)</div>
+
+    <footer>
+      <p><a href="index.html">🧮 Calculator</a> | <a href="privacy.html">🔒 Privacy</a> | <a href="terms.html">📜 Terms</a></p>
+      <p data-en="© 2026 CompoundCalc. Educational content only. Not financial advice." data-fr="© 2026 CompoundCalc. Contenu éducatif uniquement. Pas de conseil financier.">© 2026 CompoundCalc. Educational content only. Not financial advice.</p>
+    </footer>
+  </div>
+  <script>
+    function setLanguage(lang) {
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+      document.querySelectorAll('[data-en][data-fr]').forEach(el => el.textContent = el.dataset[lang]);
+      document.documentElement.lang = lang;
+    }
+  </script>
+</body>
+</html>
